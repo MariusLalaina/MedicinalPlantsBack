@@ -18,13 +18,13 @@ Route::get('/users-check', function () {
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/plantes', [PlanteController::class, 'index']);
+Route::get('/plantes/map', [PlanteController::class, 'getMapData']);
 
 // 3. Routes protégées
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
-    
     Route::get('/users', [UserController::class, 'getAllUsers']); 
     Route::delete('/users/{id}', [UserController::class, 'deleteUser']);
     Route::put('/plantes/{id}', [PlanteController::class, 'update']);

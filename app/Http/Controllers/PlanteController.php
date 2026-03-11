@@ -23,8 +23,11 @@ class PlanteController extends Controller
             'nom_commun' => 'required|string|max:255',
             'nom_scientifique' => 'nullable|string|max:255',
             'description_medicale' => 'required|string',
+            'latitude' => 'required|string',
+            'longitude' => 'required|string',
+            'district' => 'required|string',
             'maladies_liees' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:10240', // Max 2MB
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:10240',
         ]);
 
         $imagePath = null;
@@ -42,6 +45,9 @@ class PlanteController extends Controller
             'nom_scientifique' => $validated['nom_scientifique'],
             'description_medicale' => $validated['description_medicale'],
             'maladies_liees' => $validated['maladies_liees'],
+            'latitude' => $validated['latitude'],
+            'longitude' => $validated['longitude'],
+            'district' => $validated['district'],
             'image_url' => $imagePath, // On stocke "plantes/nom_image.jpg"
         ]);
 
@@ -96,6 +102,10 @@ public function update(Request $request, $id)
     $plante->nom_scientifique = $request->nom_scientifique;
     $plante->description_medicale = $request->description_medicale;
     $plante->maladies_liees = $request->maladies_liees;
+    $plante->latitude = $request->latitude;
+    $plante->longitude = $request->longitude;
+    $plante->district = $request->district;
+
 
     $plante->save();
 
@@ -103,5 +113,8 @@ public function update(Request $request, $id)
         'message' => 'Plante mise à jour avec succès !',
         'plante' => $plante
     ]);
+}
+public function getMapData() {
+    return response()->json(\App\Models\Plante::all(['id', 'nom_commun', 'latitude', 'longitude', 'district', 'image_url']));
 }
 }
